@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>LinkedIn Wrapped · Make your own carousel</title>
+    <meta
+      name="description"
+      content="Turn your LinkedIn analytics Excel export into a personal story and a downloadable PDF carousel. All processing happens in your browser."
+    />
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><span>in</span> Wrapped</a
+      ><a
+        href="https://github.com/marvalre/linkedin-wrapped"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub ↗</a
+      >
+    </header>
+    <main id="start">
+      <div class="intro">
+        <h1>My LinkedIn<br /><em>Wrapped.</em></h1>
+        <p>
+          Turn your LinkedIn analytics into a swipeable story and a PDF
+          carousel.
+        </p>
+        <div id="drop">
+          <label class="cta" for="file"><b>↑</b> Choose LinkedIn Excel</label>
+          <input
+            id="file"
+            type="file"
+            accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          />
+          <small>Or drop your .xlsx here · Processed on this device</small>
+        </div>
+        <details>
+          <summary>Where do I get my Excel?</summary>
+          <ol>
+            <li>
+              Open
+              <a
+                href="https://www.linkedin.com/analytics/creator/content/"
+                target="_blank"
+                rel="noreferrer"
+                >your personal content analytics ↗</a
+              >
+              on LinkedIn.
+            </li>
+            <li>
+              Select a date range. For a year in review, start on January 1.
+            </li>
+            <li>
+              Choose <strong>Export</strong> and confirm. Use the original .xlsx
+              file, not a single-post report or the account ZIP.
+            </li>
+          </ol>
+        </details>
+      </div>
+      <aside>
+        <canvas
+          width="1080"
+          height="1350"
+          aria-label="Example LinkedIn Wrapped cover"
+        ></canvas
+        ><button id="sample">See Marcelo’s example →</button>
+      </aside>
+    </main>
+    <main id="result" hidden>
+      <div class="viewer">
+        <canvas width="1080" height="1350" aria-label="Your Wrapped"></canvas>
+        <nav>
+          <button id="prev" aria-label="Previous slide">←</button
+          ><output aria-live="polite"></output
+          ><button id="next" aria-label="Next slide">→</button>
+        </nav>
+      </div>
+      <div class="settings">
+        <small id="period"></small>
+        <h2>Your Wrapped</h2>
+        <p id="summary"></p>
+        <label for="name">Name on slides <small>(optional)</small></label
+        ><input
+          id="name"
+          maxlength="60"
+          placeholder="Your name or @handle"
+          autocomplete="off"
+        />
+        <a id="pdf" class="cta" download>Download PDF ↓</a>
+        <button id="reset">Choose another file</button>
+        <details>
+          <summary>How are these calculated?</summary>
+          <p>
+            Totals cover the dates in the export. Rates use engagements divided
+            by impressions. Month totals include partial months. New follows
+            count additions before unfollows. LinkedIn caps its post rankings,
+            so we don’t use them to count posts.
+          </p>
+        </details>
+      </div>
+    </main>
+    <div id="status" role="status" hidden></div>
+    <footer>
+      Independent project by
+      <a
+        href="https://www.linkedin.com/in/marvalre/"
+        rel="noreferrer"
+        target="_blank"
+        >Marcelo Valenzuela Reyes</a
+      >
+      · No sign-in or file uploads to a server.
+    </footer>
+  </body>
+</html>

@@ -1,3 +1,21 @@
+# LinkedIn Wrapped
+
+**[Create your own Wrapped →](https://marvalre.github.io/linkedin-wrapped/)** · [Marcelo’s personal example](https://marvalre.github.io/linkedin-wrapped/example.html)
+
+1. Open [LinkedIn content analytics](https://www.linkedin.com/analytics/creator/content/), select your date range and click Export.
+2. Choose the original .xlsx workbook on the site. No account on this site, coding tools or API keys required.
+3. Swipe through your story, optionally add your name and download the automatically generated 4:5 PDF.
+
+The generator runs in your browser. It never sends your workbook to the server. Keep private exports out of GitHub. The public example below includes extra information Marcelo collected separately, such as posting dates. The generator only uses what is in your workbook.
+
+The personal analytics export needs consecutive daily dates and impressions. English is the reference format. Common Spanish headers and several other translations are recognized, but LinkedIn changes its formats. Use an English export if your headers are not supported. Company reports, single-post exports and account ZIP archives are different formats. Maximum workbook size is 5 MB.
+
+### Develop locally
+
+Run `npm ci`, then `npm run site` and serve only `docs/` with `python3 -m http.server 8000 --directory docs`. Run `node web/test.mjs` to test the parser. The static GitHub Pages site uses docs/ on main. The root files below are the original personal project, independent of the public generator.
+
+---
+
 # Marcelo · LinkedIn Wrapped 2026
 
 Abre [Wrapped.html](Wrapped.html) descargado para ver la historia interactiva. Guarda [Marcelo-Wrapped.pdf](Marcelo-Wrapped.pdf) en la misma carpeta para usar el botón de descarga. El PDF 4:5 funciona por separado. Explore data permite seleccionar cualquiera de los 350 días. Las flechas y los gestos cambian de lámina.

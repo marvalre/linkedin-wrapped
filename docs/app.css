@@ -1,0 +1,294 @@
+@font-face {
+  font-family: Anton;
+  src: url(title.woff2);
+}
+@font-face {
+  font-family: Archivo;
+  src: url(text.woff2);
+  font-weight: 100 900;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: #10102b;
+  color: #fffdf1;
+  font:
+    17px/1.45 Archivo,
+    Arial,
+    sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+header,
+footer,
+main {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+header,
+nav,
+.brand,
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  margin: 0 auto;
+  padding: 24px 0;
+  font-weight: 650;
+}
+a,
+button {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+header a {
+  text-decoration: none;
+}
+.brand {
+  gap: 7px;
+  letter-spacing: -1px;
+  font-size: 23px;
+}
+.brand span {
+  background: #fffdf1;
+  color: #10102b;
+  font: bold 22px Arial;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 38px 0;
+}
+h1,
+h2 {
+  font: normal clamp(58px, 8vw, 111px)/1.01 Anton;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+em {
+  font-style: normal;
+  color: #dfff60;
+}
+p {
+  font-size: clamp(19px, 2vw, 24px);
+  max-width: 39ch;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+}
+button,
+input,
+.cta,
+summary {
+  font: inherit;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 12px 0;
+  font-weight: 650;
+}
+.cta {
+  width: 100%;
+  font-weight: 750;
+  border: 0;
+  background: #dfff60;
+  color: #10102b;
+  justify-content: center;
+  text-decoration: none;
+  padding: 17px 12px;
+  border-radius: 12px;
+  gap: 12px;
+  font-size: 19px;
+}
+.cta:hover,
+#drop.over .cta {
+  background: #69f8e4;
+}
+#drop {
+  position: relative;
+  margin: 28px 0 16px;
+  max-width: 440px;
+}
+#file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+#drop:focus-within .cta,
+:focus-visible {
+  outline: 3px solid #ffabde;
+  outline-offset: 4px;
+}
+small,
+footer {
+  color: #c1c1d6;
+  font-size: 14px;
+}
+#drop small {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+}
+aside,
+.viewer {
+  width: min(100%, 52vh, 440px);
+  margin: auto;
+  text-align: center;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 55px #0004;
+  touch-action: pan-y pinch-zoom;
+}
+aside canvas {
+  transform: rotate(5deg);
+  animation: float 7s ease-in-out infinite alternate;
+}
+@keyframes float {
+  to {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  aside canvas {
+    animation: none;
+  }
+}
+#sample {
+  margin-top: 24px;
+}
+summary {
+  font-weight: 650;
+}
+details {
+  margin-top: 18px;
+}
+details p,
+li {
+  font-size: 16px;
+  color: #ddddef;
+  margin-bottom: 8px;
+}
+ol {
+  padding-left: 22px;
+}
+footer {
+  padding: 24px 0;
+  text-align: center;
+  margin: 0 auto;
+}
+nav {
+  margin-top: 16px;
+}
+nav button {
+  font-size: 24px;
+  line-height: 1;
+  border: 1px solid #ffffff55;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+h2 {
+  font-size: clamp(48px, 6vw, 82px);
+  margin: 14px 0;
+  color: #dfff60;
+}
+#name {
+  background: #ffffff0a;
+  color: white;
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0 18px;
+  cursor: text;
+}
+#name::placeholder {
+  color: #aaaac4;
+}
+#reset {
+  display: block;
+  margin: auto;
+}
+#status {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffcfed;
+  color: #10102b;
+  padding: 15px 20px;
+  width: min(94%, 560px);
+  border-radius: 14px;
+  box-shadow: 0 4px 26px #0005;
+}
+#pdf:not([href]) {
+  opacity: 0.55;
+  cursor: progress;
+}
+@media (max-width: 760px) {
+  main {
+    grid-template-columns: 100%;
+    gap: 35px;
+    padding: 20px 0;
+  }
+  header {
+    padding: 16px 0;
+  }
+  h1 {
+    font-size: clamp(54px, 13.4vw, 85px);
+  }
+  aside {
+    width: 76%;
+  }
+  .viewer {
+    width: min(100%, 49svh);
+  }
+  .settings {
+    display: flex;
+    flex-direction: column;
+  }
+  .settings h2 {
+    font-size: 43px;
+  }
+  .settings p {
+    margin: 0 0 15px;
+  }
+  #result {
+    gap: 14px;
+  }
+  #pdf {
+    order: -2;
+    margin-bottom: 16px;
+  }
+  #period {
+    order: -1;
+  }
+  #sample {
+    margin-top: 15px;
+  }
+  #drop {
+    max-width: none;
+  }
+  footer {
+    font-size: 12px;
+  }
+}

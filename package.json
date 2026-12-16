@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "python3 test_archive.py && npm run build",
-    "build": "node bundle.cjs && node build.cjs"
+    "test": "node web/test.mjs && npm run site && python3 test_archive.py && npm run build",
+    "build": "node bundle.cjs && node build.cjs",
+    "site": "esbuild web/app.js --bundle --minify --outfile=docs/app.js --legal-comments=linked"
   },
   "repository": {
     "type": "git",
@@ -20,8 +21,11 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "pdf-lib": "^1.17.1",
     "playwright": "^1.66.0",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "read-excel-file": "^5.8.8"
   },
   "private": true
 }
