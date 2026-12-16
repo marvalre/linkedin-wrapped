@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Marcelo Valenzuela Reyes · LinkedIn Wrapped 2026</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <b><i>in</i> Wrapped <small>2026</small></b>
+      <div>
+        <button id="explore">Explore data</button>
+        <a href="Marcelo-Wrapped.pdf" download>↓ &nbsp; PDF</a>
+      </div>
+    </header>
+    <dialog aria-label="Daily analytics">
+      <button id="close" aria-label="Close">×</button>
+      <h3>350 days on LinkedIn</h3>
+      <select aria-label="Metric">
+        <option>Impressions</option>
+        <option>Engagements</option>
+        <option>New follows</option>
+        <option>Posts</option>
+      </select>
+      <p id="readout" aria-live="polite"></p>
+      <div id="grid"></div>
+      <table></table>
+      <small
+        >Jan 1 – Dec 16, 2026 · Darker squares mean fewer events. Each row runs
+        from the first to the last day of the month. Analytics use UTC. Posts
+        use the dates shown by LinkedIn.</small
+      >
+    </dialog>
+    <main>
+      <button aria-label="Previous slide" id="prev">←</button>
+      <div id="frame"><div id="deck"></div></div>
+      <button aria-label="Next slide" id="next">→</button>
+    </main>
+    <nav>
+      <button id="left" aria-label="Previous">←</button>
+      <div id="dots"></div>
+      <output aria-live="polite"></output
+      ><button id="right" aria-label="Next">→</button>
+    </nav>
+    <script src="stats.js"></script>
+    <script src="story.js"></script>
+  </body>
+</html>

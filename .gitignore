@@ -1,0 +1,7 @@
+private/
+node_modules/
+*.csv
+*.zip
+*.xlsx
+.DS_Store
+__pycache__/

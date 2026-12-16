@@ -1,0 +1,27 @@
+{
+  "name": "linkedin-wrapped",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "python3 test_archive.py && npm run build",
+    "build": "node bundle.cjs && node build.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marvalre/linkedin-wrapped.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/marvalre/linkedin-wrapped/issues"
+  },
+  "homepage": "https://github.com/marvalre/linkedin-wrapped#readme",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}
